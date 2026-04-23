@@ -15,6 +15,31 @@
 	--color-gray-850: oklch(0.27 0 0);
 	--color-gray-900: oklch(0.2 0 0);
 	--color-gray-950: oklch(0.16 0 0);
+
+	/* RAKEZ brand colors */
+	--color-rakez-navy: #073e61;
+	--color-rakez-navy-hover: #0a5180;
+	--color-rakez-teal: #41c0be;
+	--color-rakez-teal-hover: #35a9a7;
+	--color-rakez-teal-light: #e6f7f7;
+}
+
+/* RAKEZ Light Theme: blue-tinted neutral palette */
+@layer base {
+	html:not(.dark) {
+		--color-gray-50: #f0f7ff;
+		--color-gray-100: #deedf9;
+		--color-gray-200: #c2dcef;
+		--color-gray-300: #9bc5e2;
+		--color-gray-400: #6ba5cb;
+		--color-gray-500: #4585ae;
+		--color-gray-600: #27638e;
+		--color-gray-700: #164d73;
+		--color-gray-800: #0d3a59;
+		--color-gray-850: #092e47;
+		--color-gray-900: #062234;
+		--color-gray-950: #031523;
+	}
 }
 
 /*
