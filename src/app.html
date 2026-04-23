@@ -13,7 +13,7 @@
 		<link
 			rel="icon"
 			type="image/svg+xml"
-			href="/static/favicon.svg"
+			href="/static/rakez-center-logo.png"
 			crossorigin="use-credentials"
 		/>
 		<link rel="shortcut icon" href="/static/favicon.ico" crossorigin="use-credentials" />
@@ -28,7 +28,7 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
 		/>
-		<meta name="theme-color" content="#171717" />
+		<meta name="theme-color" content="#073e61" />
 		<meta name="robots" content="noindex,nofollow" />
 
 		<script src="/static/loader.js" defer crossorigin="use-credentials"></script>
@@ -47,12 +47,12 @@
 				const prefersDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 				if (!localStorage?.theme) {
-					localStorage.theme = 'system';
+					localStorage.theme = 'light';
 				}
 
 				if (localStorage.theme === 'system') {
 					document.documentElement.classList.add(prefersDarkTheme ? 'dark' : 'light');
-					metaThemeColorTag.setAttribute('content', prefersDarkTheme ? '#171717' : '#ffffff');
+					metaThemeColorTag.setAttribute('content', prefersDarkTheme ? '#073e61' : '#073e61');
 				} else if (localStorage.theme === 'oled-dark') {
 					document.documentElement.style.setProperty('--color-gray-800', '#101010');
 					document.documentElement.style.setProperty('--color-gray-850', '#050505');
@@ -62,13 +62,13 @@
 					metaThemeColorTag.setAttribute('content', '#000000');
 				} else if (localStorage.theme === 'light') {
 					document.documentElement.classList.add('light');
-					metaThemeColorTag.setAttribute('content', '#ffffff');
+					metaThemeColorTag.setAttribute('content', '#073e61');
 				} else if (localStorage.theme === 'her') {
 					document.documentElement.classList.add('her');
 					metaThemeColorTag.setAttribute('content', '#983724');
 				} else {
 					document.documentElement.classList.add('dark');
-					metaThemeColorTag.setAttribute('content', '#171717');
+					metaThemeColorTag.setAttribute('content', '#073e61');
 				}
 
 				window.matchMedia('(prefers-color-scheme: dark)').addListener((e) => {
@@ -89,8 +89,8 @@
 				const logo = document.createElement('img');
 				logo.id = 'logo';
 				logo.style =
-					'position: absolute; width: auto; height: 6rem; top: 44%; left: 50%; transform: translateX(-50%); display:block;';
-				logo.src = isDarkMode ? '/static/splash-dark.png' : '/static/splash.png';
+					'position: absolute; width: auto; height: 8rem; top: 44%; left: 50%; transform: translateX(-50%); display:block;';
+				logo.src = '/static/rakez-center-logo.png';
 
 				document.addEventListener('DOMContentLoaded', function () {
 					const splash = document.getElementById('splash-screen');
@@ -103,7 +103,7 @@
 			})();
 		</script>
 
-		<title>Open WebUI</title>
+		<title>RAKEZ</title>
 
 		%sveltekit.head%
 	</head>
@@ -182,11 +182,15 @@
 		}
 
 		#splash-screen {
-			background: #fff;
+			background-image: url('/static/right-pattern_800.png');
+			background-size: cover;
+			background-position: center;
 		}
 
 		html.dark #splash-screen {
-			background: #000;
+			background-image: url('/static/right-pattern_800.png');
+			background-size: cover;
+			background-position: center;
 		}
 
 		html.her #splash-screen {

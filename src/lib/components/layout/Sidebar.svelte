@@ -802,9 +802,10 @@
 					>
 						<div class=" self-center flex items-center justify-center size-9">
 							<img
-								src="{WEBUI_BASE_URL}/static/favicon.png"
-								class="sidebar-new-chat-icon size-6 rounded-full group-hover:hidden"
-								alt=""
+								src="{WEBUI_BASE_URL}/static/rakez-center-logo.png"
+								class="sidebar-new-chat-icon size-6 rounded-full object-contain group-hover:hidden"
+								
+								alt="RAKEZ"
 							/>
 
 							<Sidebar className="size-5 hidden group-hover:flex" />
@@ -1011,9 +1012,10 @@
 				>
 					<img
 						crossorigin="anonymous"
-						src="{WEBUI_BASE_URL}/static/favicon.png"
-						class="sidebar-new-chat-icon size-6 rounded-full"
-						alt=""
+						src="{WEBUI_BASE_URL}/static/rakez-center-logo.png"
+						class="sidebar-new-chat-icon size-6 rounded-full object-contain"
+						
+						alt="RAKEZ"
 					/>
 				</a>
 

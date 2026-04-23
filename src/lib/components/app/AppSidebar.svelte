@@ -30,9 +30,10 @@
 				}}
 			>
 				<img
-					src="{WEBUI_BASE_URL}/static/splash.png"
-					class="size-11 dark:invert p-0.5"
-					alt="logo"
+					src="{WEBUI_BASE_URL}/static/rakez-center-logo.png"
+					class="size-11 p-0.5 object-contain"
+					
+					alt="RAKEZ"
 					draggable="false"
 				/>
 			</button>
@@ -55,9 +56,10 @@
 			}}
 		>
 			<img
-				src="{WEBUI_BASE_URL}/static/favicon.png"
-				class="size-10 {selected === '' ? 'rounded-2xl' : 'rounded-full'}"
-				alt="logo"
+				src="{WEBUI_BASE_URL}/static/rakez-center-logo.png"
+				class="size-10 object-contain p-0.5 {selected === '' ? 'rounded-2xl' : 'rounded-full'}"
+				
+				alt="RAKEZ"
 				draggable="false"
 			/>
 		</button>

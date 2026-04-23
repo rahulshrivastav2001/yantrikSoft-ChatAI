@@ -1,0 +1,287 @@
+/* ==========================================================
+   RAKEZ Brand Theme for Open WebUI
+   Primary navy: #073e61 | Accent teal: #41c0be
+   ========================================================== */
+
+/* ---------- RAKEZ brand tokens ---------- */
+:root {
+  --rakez-navy:        #073e61;
+  --rakez-navy-hover:  #0a5180;
+  --rakez-navy-active: #052d48;
+  --rakez-teal:        #41c0be;
+  --rakez-teal-hover:  #35a9a7;
+  --rakez-teal-light:  #e6f7f7;
+  --rakez-teal-mid:    #c5ecea;
+  --rakez-pattern:     url('/static/right-pattern_800.png');
+}
+
+/* ---------- Pattern background for main app area ---------- */
+html:not(.dark) .app > div {
+  background-image: var(--rakez-pattern) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+/* ---------- Light-mode: replace Tailwind gray with RAKEZ blue-tinted neutrals ---------- */
+html:not(.dark) {
+  --color-gray-50:  #f0f7ff;
+  --color-gray-100: #deedf9;
+  --color-gray-200: #c2dcef;
+  --color-gray-300: #9bc5e2;
+  --color-gray-400: #6ba5cb;
+  --color-gray-500: #4585ae;
+  --color-gray-600: #27638e;
+  --color-gray-700: #164d73;
+  --color-gray-800: #0d3a59;
+  --color-gray-850: #092e47;
+  --color-gray-900: #062234;
+  --color-gray-950: #031523;
+}
+
+/* ---------- Sidebar: give it a subtle RAKEZ navy left-border accent ---------- */
+/* The sidebar container uses bg-gray-50 (now #f0f7ff), add a left navy accent */
+html:not(.dark) .app nav[aria-label="App navigation"] {
+  background-color: var(--rakez-navy) !important;
+  border-right: none;
+}
+
+html:not(.dark) .app nav[aria-label="App navigation"] .rounded-r-lg {
+  background-color: var(--rakez-teal) !important;
+}
+
+/* Nav icon buttons inside AppSidebar */
+html:not(.dark) .app nav[aria-label="App navigation"] button {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html:not(.dark) .app nav[aria-label="App navigation"] button:hover {
+  background-color: var(--rakez-navy-hover) !important;
+}
+
+/* ---------- Sidebar panel ---------- */
+html:not(.dark) .app .h-screen.select-none {
+  background-color: var(--rakez-navy) !important;
+  color: #e8f2fb !important;
+}
+
+/* Sidebar text */
+html:not(.dark) .app .h-screen.select-none .text-gray-600,
+html:not(.dark) .app .h-screen.select-none .text-gray-700,
+html:not(.dark) .app .h-screen.select-none .text-gray-800,
+html:not(.dark) .app .h-screen.select-none .text-gray-850,
+html:not(.dark) .app .h-screen.select-none .font-medium {
+  color: #d4e8f5 !important;
+}
+
+/* Sidebar hover items */
+html:not(.dark) .app .h-screen.select-none .hover\:bg-gray-100:hover,
+html:not(.dark) .app .h-screen.select-none .hover\:bg-gray-900:hover {
+  background-color: var(--rakez-navy-hover) !important;
+}
+
+/* Sidebar active/selected chat item */
+html:not(.dark) .app .h-screen.select-none .bg-gray-100,
+html:not(.dark) .app .h-screen.select-none .bg-gray-900 {
+  background-color: var(--rakez-navy-hover) !important;
+}
+
+/* Sidebar dividers and borders */
+html:not(.dark) .app .h-screen.select-none hr,
+html:not(.dark) .app .h-screen.select-none .border-gray-50,
+html:not(.dark) .app .h-screen.select-none .border-gray-100,
+html:not(.dark) .app .h-screen.select-none .border-gray-200 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Sidebar icons - make them white */
+html:not(.dark) .app .h-screen.select-none svg {
+  color: rgba(255, 255, 255, 0.8);
+  stroke: rgba(255, 255, 255, 0.8);
+}
+
+/* Sidebar top buttons (new chat, search) */
+html:not(.dark) .app .h-screen.select-none button {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Narrow left toggle rail ---------- */
+html:not(.dark) .app .border-e-\[0\.5px\] {
+  background-color: var(--rakez-navy) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html:not(.dark) .app .border-e-\[0\.5px\] .text-black {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+html:not(.dark) .app .border-e-\[0\.5px\] svg {
+  color: rgba(255, 255, 255, 0.75) !important;
+  stroke: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* ---------- Main content area: keep white ---------- */
+html:not(.dark) .app > div > div:not(.h-screen) {
+  background-color: #ffffff;
+}
+
+/* ---------- RAKEZ teal for checkboxes ---------- */
+input[type='checkbox']:checked {
+  background-color: var(--rakez-teal) !important;
+  border-color: var(--rakez-teal) !important;
+}
+
+input[type='checkbox']:focus {
+  outline-color: var(--rakez-teal) !important;
+  box-shadow: 0 0 0 3px rgba(65, 192, 190, 0.3) !important;
+}
+
+/* ---------- RAKEZ teal for send/action buttons ---------- */
+html:not(.dark) .bg-black.text-white,
+html:not(.dark) button.bg-black {
+  background-color: var(--rakez-navy) !important;
+}
+
+html:not(.dark) .bg-black.text-white:hover,
+html:not(.dark) button.bg-black:hover {
+  background-color: var(--rakez-navy-hover) !important;
+}
+
+/* Blue accent replacements */
+html:not(.dark) .text-blue-500,
+html:not(.dark) .text-blue-600 {
+  color: var(--rakez-teal) !important;
+}
+
+html:not(.dark) .bg-blue-500,
+html:not(.dark) .bg-blue-600 {
+  background-color: var(--rakez-teal) !important;
+}
+
+html:not(.dark) .border-blue-500,
+html:not(.dark) .border-blue-600 {
+  border-color: var(--rakez-teal) !important;
+}
+
+/* Sky/blue focus rings */
+html:not(.dark) .focus\:ring-blue-500:focus {
+  --tw-ring-color: var(--rakez-teal) !important;
+}
+
+/* ---------- Buttons: teal primary ---------- */
+html:not(.dark) .bg-emerald-600,
+html:not(.dark) .hover\:bg-emerald-700:hover {
+  background-color: var(--rakez-teal) !important;
+}
+
+/* Rounded send button (arrow icon) */
+html:not(.dark) button[aria-label="Send message"],
+html:not(.dark) button[type="submit"].rounded-full.bg-black {
+  background-color: var(--rakez-teal) !important;
+}
+
+/* ---------- Links ---------- */
+html:not(.dark) a.text-blue-500,
+html:not(.dark) a.text-blue-600,
+html:not(.dark) .text-sky-600,
+html:not(.dark) a:not([class]) {
+  color: var(--rakez-teal) !important;
+}
+
+/* ---------- Splash screen: RAKEZ branding ---------- */
+#splash-screen {
+  background: #ffffff !important;
+}
+
+/* ---------- Scrollbar: RAKEZ teal accent ---------- */
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background-color: rgba(65, 192, 190, 0.4) !important;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(65, 192, 190, 0.6) !important;
+}
+
+/* ---------- Selection highlight ---------- */
+html:not(.dark) ::selection {
+  background-color: var(--rakez-teal-light);
+  color: var(--rakez-navy);
+}
+
+/* ---------- Focus visible rings: RAKEZ teal ---------- */
+html:not(.dark) :focus-visible {
+  outline-color: var(--rakez-teal) !important;
+}
+
+/* ---------- Chat input area ---------- */
+html:not(.dark) #chat-input,
+html:not(.dark) textarea[data-id="chat-input"] {
+  border-color: var(--rakez-teal-mid) !important;
+}
+
+html:not(.dark) #chat-input:focus,
+html:not(.dark) textarea:focus {
+  border-color: var(--rakez-teal) !important;
+  box-shadow: 0 0 0 2px rgba(65, 192, 190, 0.2) !important;
+}
+
+/* ---------- Top navbar / header area ---------- */
+html:not(.dark) header,
+html:not(.dark) #nav {
+  border-bottom-color: var(--color-gray-200) !important;
+}
+
+/* ---------- Model selector pill ---------- */
+html:not(.dark) .model-selector,
+html:not(.dark) [data-model-selector] {
+  border-color: var(--rakez-teal-mid) !important;
+}
+
+/* ---------- Toast / notification ---------- */
+html:not(.dark) [data-sonner-toast] {
+  border-color: var(--rakez-teal-mid) !important;
+}
+
+/* ---------- RAKEZ logo in sidebar header ---------- */
+.rakez-logo-img {
+  filter: brightness(0) invert(1);
+  object-fit: contain;
+}
+
+/* Sidebar logo image override */
+html:not(.dark) .app .h-screen.select-none img[alt="logo"],
+html:not(.dark) .app nav img[alt="logo"] {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* ---------- User avatar / status dot ---------- */
+html:not(.dark) .bg-green-500 {
+  background-color: var(--rakez-teal) !important;
+}
+
+/* ---------- Tag / badge ---------- */
+html:not(.dark) .bg-sky-300\/15 {
+  background-color: var(--rakez-teal-light) !important;
+}
+
+html:not(.dark) .text-sky-800,
+html:not(.dark) .text-sky-200 {
+  color: var(--rakez-navy) !important;
+}
+
+/* ---------- Progress bar (if any) ---------- */
+html:not(.dark) progress::-webkit-progress-value,
+html:not(.dark) .progress-bar {
+  background-color: var(--rakez-teal) !important;
+}
+
+/* ---------- Table headers ---------- */
+html:not(.dark) th {
+  background-color: var(--rakez-navy) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Mobile sidebar overlay ---------- */
+html:not(.dark) .bg-black\/60 {
+  background-color: rgba(7, 62, 97, 0.7) !important;
+}

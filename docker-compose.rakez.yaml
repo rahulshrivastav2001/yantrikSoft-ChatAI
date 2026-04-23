@@ -1,0 +1,46 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rakez-ollama
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  rakez-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        USE_SLIM: "true"        # skips downloading ML models — fast local test build
+        USE_OLLAMA: "false"
+        USE_CUDA: "false"
+    image: rakez-ai:latest
+    container_name: rakez-ai
+    volumes:
+      - rakez-data:/app/backend/data
+    depends_on:
+      - ollama
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://rakez-ollama:11434
+      - WEBUI_SECRET_KEY=change-me-before-production
+      - WEBUI_NAME=RAKEZ AI
+      - WEBUI_URL=http://localhost:3000
+      - DEFAULT_MODELS=llama3.2
+      - ENABLE_SIGNUP=true
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  ollama-data: {}
+  rakez-data: {}
